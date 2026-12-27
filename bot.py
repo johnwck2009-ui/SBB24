@@ -186,7 +186,7 @@ def parse_pair(text: str) -> tuple[float, float]:
 def calculate_percentage(mode: str, first: float, second: float) -> str:
     if mode == "percent_of":
         result = first / 100 * second
-        return f"{format_number(first)}% of {format_number(second)} = **{format_number(result)}**"
+        return f"{format_number(first)}% នៃ {format_number(second)} = **{format_number(result)}**"
     if mode == "percent_increase":
         result = first * (1 + second / 100)
         return f"តម្លៃថ្មី៖ **{format_number(result)}**\nចំនួនកើនឡើង៖ {format_number(result - first)}"
@@ -299,7 +299,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     context.user_data.pop("mode", None)
     await update.message.reply_text(
         "🧮 *Welcome to SBB24 ម៉ាស៊ីនគណនាឆ្លាតវៃ!*\n\n"
-        "Your handy assistant for everyday calculations. Choose a tool below to get started.",
+        "ជំនួយការរបស់អ្នកសម្រាប់ការគណនាប្រចាំថ្ងៃ។ សូមជ្រើសរើសឧបករណ៍ខាងក្រោម ដើម្បីចាប់ផ្តើម។",
         reply_markup=MAIN_MENU,
         parse_mode="Markdown",
     )
@@ -312,8 +312,8 @@ async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
         "2. Follow the example format.\n"
         "3. Send your values and receive your result.\n\n"
         "Use /start to open the main menu or /cancel to leave the current calculation.\n\n"
-        "Basic calculator functions: sqrt, sin, cos, tan, asin, acos, atan, log, ln, "
-        "abs, round, floor, ceil, factorial, pi and e. Trigonometry uses degrees.",
+        "អនុគមន៍ម៉ាស៊ីនគណនាមូលដ្ឋាន៖ sqrt, sin, cos, tan, asin, acos, atan, log, ln, "
+        "abs, round, floor, ceil, factorial, pi និង e។ ការគណនាត្រីកោណមាត្រប្រើឯកតាដឺក្រេ។",
         parse_mode="Markdown",
         reply_markup=MAIN_MENU,
     )
@@ -366,7 +366,7 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     if data == "help":
         await query.edit_message_text(
             "*How to use SBB24*\n\nChoose a tool, send the requested values, and the bot will calculate the result.\n"
-            "Use /cancel to stop a calculation.",
+            "ប្រើ /cancel ដើម្បីបញ្ឈប់ការគណនា។",
             reply_markup=MAIN_MENU,
             parse_mode="Markdown",
         )

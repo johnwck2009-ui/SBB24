@@ -298,7 +298,7 @@ def calculate_dates(text: str) -> str:
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     context.user_data.pop("mode", None)
     await update.message.reply_text(
-        "🧮 *Welcome to SBB24 ម៉ាស៊ីនគណនាឆ្លាតវៃ!*\n\n"
+        "🧮 *សូមស្វាគមន៍មកកាន់ SBB24 ម៉ាស៊ីនគណនាឆ្លាតវៃ!*\n\n"
         "ជំនួយការរបស់អ្នកសម្រាប់ការគណនាប្រចាំថ្ងៃ។ សូមជ្រើសរើសឧបករណ៍ខាងក្រោម ដើម្បីចាប់ផ្តើម។",
         reply_markup=MAIN_MENU,
         parse_mode="Markdown",
@@ -307,11 +307,11 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text(
-        "*How to use SBB24*\n\n"
-        "1. Choose a calculator from the menu.\n"
-        "2. Follow the example format.\n"
-        "3. Send your values and receive your result.\n\n"
-        "Use /start to open the main menu or /cancel to leave the current calculation.\n\n"
+        "*របៀបប្រើ SBB24*\n\n"
+        "1. ជ្រើសរើសម៉ាស៊ីនគណនាពីម៉ឺនុយ។\n"
+        "2. ធ្វើតាមទម្រង់ឧទាហរណ៍។\n"
+        "3. ផ្ញើតម្លៃរបស់អ្នក ដើម្បីទទួលបានលទ្ធផល។\n\n"
+        "ប្រើ /start ដើម្បីបើកម៉ឺនុយមេ ឬ /cancel ដើម្បីបោះបង់ការគណនាបច្ចុប្បន្ន។\n\n"
         "អនុគមន៍ម៉ាស៊ីនគណនាមូលដ្ឋាន៖ sqrt, sin, cos, tan, asin, acos, atan, log, ln, "
         "abs, round, floor, ceil, factorial, pi និង e។ ការគណនាត្រីកោណមាត្រប្រើឯកតាដឺក្រេ។",
         parse_mode="Markdown",
@@ -329,7 +329,7 @@ async def show_menu(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await query.answer()
     context.user_data.pop("mode", None)
     await query.edit_message_text(
-        "🧮 *SBB24 ម៉ាស៊ីនគណនាឆ្លាតវៃ*\nChoose a tool to continue:",
+        "🧮 *SBB24 ម៉ាស៊ីនគណនាឆ្លាតវៃ*\nសូមជ្រើសរើសឧបករណ៍ ដើម្បីបន្ត៖",
         reply_markup=MAIN_MENU,
         parse_mode="Markdown",
     )
@@ -358,14 +358,14 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     if data == "home":
         context.user_data.pop("mode", None)
         await query.edit_message_text(
-            "🧮 *SBB24 ម៉ាស៊ីនគណនាឆ្លាតវៃ*\nChoose a tool to continue:",
+            "🧮 *SBB24 ម៉ាស៊ីនគណនាឆ្លាតវៃ*\nសូមជ្រើសរើសឧបករណ៍ ដើម្បីបន្ត៖",
             reply_markup=MAIN_MENU,
             parse_mode="Markdown",
         )
         return
     if data == "help":
         await query.edit_message_text(
-            "*How to use SBB24*\n\nChoose a tool, send the requested values, and the bot will calculate the result.\n"
+            "*របៀបប្រើ SBB24*\n\nជ្រើសរើសឧបករណ៍ បន្ទាប់មកផ្ញើតម្លៃដែលបានស្នើសុំ ហើយបូតនឹងគណនាលទ្ធផលជូនអ្នក។\n"
             "ប្រើ /cancel ដើម្បីបញ្ឈប់ការគណនា។",
             reply_markup=MAIN_MENU,
             parse_mode="Markdown",
@@ -383,7 +383,7 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         mode = data.split(":", 1)[1]
         context.user_data["mode"] = mode
         await query.edit_message_text(
-            f"*{mode.replace('_', ' ').title()}*\n\n{PROMPTS[mode]}",
+            f"*{MODE_LABELS.get(mode, 'ឧបករណ៍គណនា')}*\n\n{PROMPTS[mode]}",
             reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("⬅️ ម៉ឺនុយមេ", callback_data="home")]]),
             parse_mode="Markdown",
         )
